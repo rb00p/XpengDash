@@ -1,0 +1,10 @@
+{
+  "name": "XPENG G9 Dashboard",
+  "short_name": "XPENG G9",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
+  "description": "Cruscotto GPS e meteo XPENG G9"
+}
