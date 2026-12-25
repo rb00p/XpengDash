@@ -1023,7 +1023,7 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
         // --- CICLO GIORNO / NOTTE & TEMA ---
         const THEME_MODES = ['auto', 'dark', 'light'];
         let themeMode = localStorage.getItem('xpeng_theme_mode') || 'auto';
-        let stealthMode = localStorage.getItem('xpeng_stealth_mode') === '1';
+        let stealthMode = false;
         let sunriseMinutes = null;
         let sunsetMinutes = null;
         let currentWeatherCode = null;
