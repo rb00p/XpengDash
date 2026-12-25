@@ -1152,12 +1152,13 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
             applyEffectiveTheme();
         }
 
-        applyStealthUI();
+        updateAutoStealth();
         applyEffectiveTheme();
         setInterval(applyEffectiveTheme, 30000);
 
         // --- DATA, OROLOGIO & RETE ---
         function updateClockAndDate() {
+            updateAutoStealth();
             const now = new Date();
             document.getElementById('clock').innerText = now.toTimeString().slice(0, 5);
             const dateStr = now.toLocaleDateString('it-IT', {
