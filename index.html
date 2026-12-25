@@ -1864,7 +1864,7 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
 
         (function armAutoFullScreen() {
             enterFullScreen();
-            ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+            ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evt) => {
                 window.addEventListener(evt, unlockAutoFullScreen, { passive: true });
             });
             document.addEventListener('visibilitychange', () => {
