@@ -1226,8 +1226,8 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
                 lineEl.setAttribute('points', '');
                 areaEl.setAttribute('points', '0,32 160,32');
                 dotEl.style.opacity = '0';
-                maxEl.innerText = 'MAX --';
-                minEl.innerText = 'MIN --';
+                maxEl.innerText = recordedAltMax !== null ? `MAX ${Math.round(recordedAltMax)}m` : 'MAX --';
+                minEl.innerText = recordedAltMin !== null ? `MIN ${Math.round(recordedAltMin)}m` : 'MIN --';
                 return;
             }
 
@@ -1238,8 +1238,10 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
                 maxV += 2;
             }
 
-            maxEl.innerText = `MAX ${Math.round(Math.max(...altHistory))}m`;
-            minEl.innerText = `MIN ${Math.round(Math.min(...altHistory))}m`;
+            const allMax = Math.max(...altHistory, recordedAltMax ?? -Infinity);
+            const allMin = Math.min(...altHistory, recordedAltMin ?? Infinity);
+            maxEl.innerText = `MAX ${Math.round(allMax)}m`;
+            minEl.innerText = `MIN ${Math.round(allMin)}m`;
 
             const w = 160;
             const topY = 6;
