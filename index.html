@@ -1641,7 +1641,8 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
             }, () => {
                 document.getElementById('gps-badge').innerText = 'GPS Off';
                 document.getElementById('gps-badge').className = 'text-xs lg:text-sm font-mono font-extrabold px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/40';
-            }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
+            }, { enableHighAccuracy: true, maximumAge: 0, timeout: 6000 });
+            tickResponsiveSpeed();
         }
 
         // --- SEMAFORO ARIA EAQI ---
