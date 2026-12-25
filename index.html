@@ -1031,7 +1031,17 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
         let currentWeatherCode = null;
 
         function applyStealthUI() {
-            document.body.classList.remove('stealth-mode');
+            document.body.classList.toggle('stealth-mode', stealthMode);
+        }
+
+        function updateAutoStealth() {
+            const now = new Date();
+            const minutes = now.getHours() * 60 + now.getMinutes();
+            const shouldStealth = minutes < 300;
+            if (stealthMode !== shouldStealth) {
+                stealthMode = shouldStealth;
+                applyStealthUI();
+            }
         }
 
         function parseHHMMToMinutes(hhmm) {
