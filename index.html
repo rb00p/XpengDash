@@ -1358,6 +1358,10 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
             localStorage.setItem('xpeng_elev_gain', '0');
             localStorage.setItem('xpeng_elev_loss', '0');
             localStorage.removeItem(ALT_HISTORY_KEY);
+            recordedAltMax = null;
+            recordedAltMin = null;
+            localStorage.removeItem(ALT_MAX_KEY);
+            localStorage.removeItem(ALT_MIN_KEY);
             document.getElementById('slope-val').innerText = '0%';
             renderElevationStats();
             renderElevationProfile();
