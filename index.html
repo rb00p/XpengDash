@@ -1378,13 +1378,13 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
             );
         }
 
-        function updateSpeedAndLimitUI(kmh, limit) {
+        function updateSpeedAndLimitUI(kmh, limit, animate = true) {
             const speedEl = document.getElementById('speed');
             const signEl = document.getElementById('speed-limit-sign');
             const badgeEl = document.getElementById('over-limit-badge');
             const clusterBox = document.getElementById('speed-cluster-box');
 
-            if (speedEl.innerText !== String(kmh)) softPop(speedEl, 1.025, 200);
+            if (animate && speedEl.innerText !== String(kmh)) softPop(speedEl, 1.025, 200);
             speedEl.innerText = kmh;
 
             if (kmh > maxRecordedSpeed) {
