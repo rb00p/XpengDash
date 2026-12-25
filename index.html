@@ -1790,24 +1790,35 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
             if (code >= 95) return '⚡';
             return '☁️';
         }
+        let autoFullScreenDisabled = false;
+
         function enterFullScreen() {
-            if (document.fullscreenElement) return;
+            if (autoFullScreenDisabled || document.fullscreenElement) return;
             const req = document.documentElement.requestFullscreen?.();
             if (req && typeof req.catch === 'function') req.catch(() => {});
         }
 
+        function unlockAutoFullScreen() {
+            enterFullScreen();
+            if (document.fullscreenElement) {
+                ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+                    window.removeEventListener(evt, unlockAutoFullScreen);
+                });
+            }
+        }
+
+        function exitFullScreen() {
+            autoFullScreenDisabled = true;
+            ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+                window.removeEventListener(evt, unlockAutoFullScreen);
+            });
+            if (document.fullscreenElement) document.exitFullscreen?.();
+        }
+
         (function armAutoFullScreen() {
             enterFullScreen();
-            const unlock = () => {
-                enterFullScreen();
-                if (document.fullscreenElement) {
-                    ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
-                        window.removeEventListener(evt, unlock);
-                    });
-                }
-            };
             ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
-                window.addEventListener(evt, unlock, { passive: true });
+                window.addEventListener(evt, unlockAutoFullScreen, { passive: true });
             });
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') enterFullScreen();
