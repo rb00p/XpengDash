@@ -1165,8 +1165,8 @@ body button:active:not(:disabled) { transform: scale(0.96); }
             minEl.innerText = `MIN ${Math.round(Math.min(...altHistory))}m`;
 
             const w = 160;
-            const topY = 4;
-            const bottomY = 31;
+            const topY = 6;
+            const bottomY = 28;
             const span = maxV - minV;
 
             const coords = altHistory.map((val, idx) => {
@@ -1183,9 +1183,9 @@ body button:active:not(:disabled) { transform: scale(0.96); }
 
             lineEl.setAttribute('points', pointsStr);
             areaEl.setAttribute('points', areaStr);
-            dotEl.setAttribute('cx', last.x);
-            dotEl.setAttribute('cy', last.y);
-            dotEl.setAttribute('opacity', '1');
+            dotEl.style.left = `${((last.x / w) * 100).toFixed(2)}%`;
+            dotEl.style.top = `${((last.y / 34) * 100).toFixed(2)}%`;
+            dotEl.style.opacity = '1';
         }
 
         function recordAltitudePoint(altMeters) {
