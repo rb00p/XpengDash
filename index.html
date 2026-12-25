@@ -329,6 +329,70 @@ body button:active:not(:disabled) { transform: scale(0.96); }
   }
 }
 </style>
+<style id="ui-polish">
+@keyframes gridDrift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 36px 36px, 36px 36px; }
+}
+@keyframes headerSheen {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.75); }
+  50% { opacity: 0.9; transform: scaleX(1); }
+}
+@keyframes podBreathe {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(125,211,252,.25), inset 0 0 24px rgba(0,229,255,.08), 0 0 20px rgba(0,229,255,.10); }
+  50% { box-shadow: inset 0 1px 0 rgba(125,211,252,.35), inset 0 0 28px rgba(0,229,255,.14), 0 0 30px rgba(0,229,255,.20); }
+}
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.cyber-grid-bg { animation: gridDrift 26s linear infinite; }
+header.dashboard-panel::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,.55), transparent);
+  animation: headerSheen 6s ease-in-out infinite;
+}
+html:not(.dark) header.dashboard-panel::after {
+  background: linear-gradient(90deg, transparent, rgba(2,132,199,.4), transparent);
+}
+.futuristic-speed-pod { animation: podBreathe 7s ease-in-out infinite; }
+html:not(.dark) .futuristic-speed-pod { animation: none; }
+
+body button.transition, body button {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 60%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 8px rgba(0,0,0,.18);
+}
+body button:hover:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 16px rgba(0,229,255,.24);
+}
+html.dark #speed:not(.text-rose-500) {
+  background: linear-gradient(180deg, #f8fafc 18%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.dark #temp { text-shadow: 0 0 18px rgba(0,229,255,.22); }
+#weather-icon { display: inline-block; animation: iconFloat 4.2s ease-in-out infinite; }
+#gps-badge .bg-emerald-400 { animation: hudSoftPulse 2s ease-in-out infinite; }
+html.dark main .rounded-xl, html.dark #alt-curve-box {
+  box-shadow: inset 0 1px 0 rgba(148,163,184,.08);
+}
+#speed-limit-sign { box-shadow: 0 0 0 3px rgba(244,63,94,.12), 0 4px 12px rgba(0,0,0,.25); }
+body.stealth-mode .cyber-grid-bg,
+body.stealth-mode .futuristic-speed-pod,
+body.stealth-mode header.dashboard-panel::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .cyber-grid-bg, header.dashboard-panel::after, .futuristic-speed-pod,
+  #weather-icon, #gps-badge .bg-emerald-400 { animation: none !important; }
+}
+</style>
 </head>
 <body class="bg-lightbg dark:bg-darkbg cyber-grid-bg text-slate-950 dark:text-slate-50 h-dvh w-screen overflow-hidden flex flex-col justify-between p-2 gap-2 select-none transition-colors duration-200">
     <div id="ambient-glow" class="ambient-glow-layer"></div>
