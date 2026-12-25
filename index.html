@@ -1197,13 +1197,21 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
 
         // --- PROFILO ALTIMETRICO IN TEMPO REALE ---
         const ALT_HISTORY_KEY = 'xpeng_alt_profile_v1';
+        const ALT_MAX_KEY = 'xpeng_alt_max_v1';
+        const ALT_MIN_KEY = 'xpeng_alt_min_v1';
         const ALT_MAX_POINTS = 60;
         let altHistory = [];
+        let recordedAltMax = null;
+        let recordedAltMin = null;
         try {
             const saved = JSON.parse(localStorage.getItem(ALT_HISTORY_KEY) || '[]');
             if (Array.isArray(saved)) {
                 altHistory = saved.filter((n) => typeof n === 'number' && !isNaN(n)).slice(-ALT_MAX_POINTS);
             }
+            const savedMax = parseFloat(localStorage.getItem(ALT_MAX_KEY));
+            const savedMin = parseFloat(localStorage.getItem(ALT_MIN_KEY));
+            if (Number.isFinite(savedMax)) recordedAltMax = savedMax;
+            if (Number.isFinite(savedMin)) recordedAltMin = savedMin;
         } catch {}
 
         function renderElevationProfile() {
