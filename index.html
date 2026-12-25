@@ -682,7 +682,7 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
                         <span id="weather-icon" class="text-4xl lg:text-5xl shrink-0">⛅</span>
                         <div class="min-w-0">
                             <div class="flex items-baseline gap-2 flex-wrap">
-                                <span id="temp" class="hero-temp-fluid font-black font-mono tracking-tight">--°</span>
+                                <span id="temp" class="hero-temp-fluid font-black font-mono tracking-tight">--<span class="temp-deg">°</span></span>
                                 <span id="temp-trend-badge" class="text-xs font-mono font-black px-2 py-0.5 rounded-lg bg-slate-200/80 dark:bg-slate-800/85 text-slate-700 dark:text-slate-300">→ --</span>
                             </div>
                             <div id="weather-desc" class="text-xs lg:text-sm font-extrabold text-slate-700 dark:text-cyan-100 capitalize leading-tight mt-0.5">In attesa...</div>
@@ -1722,9 +1722,10 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
                 if (w?.current) {
                     currentWeatherCode = w.current.weather_code;
                     const tempEl = document.getElementById('temp');
-                    const nextTemp = `${Math.round(w.current.temperature_2m)}°`;
-                    if (tempEl.innerText !== nextTemp) softPop(tempEl, 1.06, 320);
-                    tempEl.innerText = nextTemp;
+                    const tempVal = String(Math.round(w.current.temperature_2m));
+                    if (tempEl.dataset.val !== tempVal) softPop(tempEl, 1.06, 320);
+                    tempEl.dataset.val = tempVal;
+                    tempEl.innerHTML = `${tempVal}<span class="temp-deg">°</span>`;
                     document.getElementById('feels-like').innerText = `Perc. ${Math.round(w.current.apparent_temperature)}°`;
                     document.getElementById('humidity').innerText = `${w.current.relative_humidity_2m}%`;
                     document.getElementById('press-val').innerText = `${Math.round(w.current.surface_pressure)}`;
