@@ -545,18 +545,20 @@ body button:active:not(:disabled) { transform: scale(0.96); }
                             </div>
                             <button onclick="resetElevationStats()" class="text-[10px] font-sans font-black px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-rose-500/20 hover:text-rose-400 transition shrink-0" title="Azzera ascesa, discesa, pendenza e profilo">Reset</button>
                         </div>
-                        <svg id="alt-profile-svg" viewBox="0 0 160 34" preserveAspectRatio="none" class="w-full h-6 lg:h-7 overflow-visible">
-                            <defs>
-                                <linearGradient id="altAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.48" />
-                                    <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.02" />
-                                </linearGradient>
-                            </defs>
-                            <line x1="0" y1="32" x2="160" y2="32" stroke="currentColor" class="text-slate-300 dark:text-slate-800" stroke-width="1" stroke-dasharray="2 2" />
-                            <polygon id="alt-profile-area" points="0,32 160,32" fill="url(#altAreaGrad)" />
-                            <polyline id="alt-profile-line" points="" fill="none" stroke="#00e5ff" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle id="alt-profile-dot" cx="160" cy="16" r="3.2" fill="#34d399" stroke="#03060d" stroke-width="1.2" opacity="0" />
-                        </svg>
+                        <div id="alt-profile-wrap" class="relative w-full h-6 lg:h-7">
+                            <svg id="alt-profile-svg" viewBox="0 0 160 34" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+                                <defs>
+                                    <linearGradient id="altAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.48" />
+                                        <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.02" />
+                                    </linearGradient>
+                                </defs>
+                                <line x1="0" y1="32" x2="160" y2="32" stroke="currentColor" class="text-slate-300 dark:text-slate-800" stroke-width="1" stroke-dasharray="2 2" />
+                                <polygon id="alt-profile-area" points="0,32 160,32" fill="url(#altAreaGrad)" />
+                                <polyline id="alt-profile-line" points="" fill="none" stroke="#00e5ff" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span id="alt-profile-dot" aria-hidden="true"></span>
+                        </div>
                     </div>
                 </div>
 
@@ -1146,7 +1148,7 @@ body button:active:not(:disabled) { transform: scale(0.96); }
             if (altHistory.length === 0) {
                 lineEl.setAttribute('points', '');
                 areaEl.setAttribute('points', '0,32 160,32');
-                dotEl.setAttribute('opacity', '0');
+                dotEl.style.opacity = '0';
                 maxEl.innerText = 'MAX --';
                 minEl.innerText = 'MIN --';
                 return;
