@@ -1544,11 +1544,35 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
             return dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
         }
 
+        let lastFixTime = 0;
+        let lastFixSpeed = 0;
+        let displaySpeed = 0;
+
+        function tickResponsiveSpeed() {
+            const nowMs = Date.now();
+            const ageSec = (nowMs - lastFixTime) / 1000;
+            if (lastFixTime > 0 && ageSec > 0 && ageSec < 0.85) {
+                const projected = lastFixSpeed + smoothLonAccel * 3.6 * ageSec * 0.7;
+                const target = Math.max(0, Math.min(SPEEDO_MAX, projected));
+                displaySpeed = displaySpeed * 0.55 + target * 0.45;
+                if (Math.abs(displaySpeed - lastFixSpeed) > 10) displaySpeed = lastFixSpeed;
+                const shown = Math.round(displaySpeed);
+                if (document.getElementById('speed')?.innerText !== String(shown)) {
+                    updateSpeedAndLimitUI(shown, currentSpeedLimit, false);
+                }
+                updateSpeedometer(displaySpeed);
+            }
+            setTimeout(tickResponsiveSpeed, 60);
+        }
+
         if ('geolocation' in navigator) {
             navigator.geolocation.watchPosition((pos) => {
                 const now = Date.now();
                 const { latitude: lat, longitude: lon, speed, altitude: alt, heading, accuracy } = pos.coords;
                 currentSpeed = speed !== null && !isNaN(speed) ? Math.max(0, Math.round(speed * 3.6)) : 0;
+                lastFixTime = now;
+                lastFixSpeed = currentSpeed;
+                displaySpeed = currentSpeed;
                 const hdg = heading !== null && !isNaN(heading) ? Math.round(heading) : 0;
 
                 updateSpeedAndLimitUI(currentSpeed, currentSpeedLimit);
