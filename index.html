@@ -1148,7 +1148,7 @@ body button:active:not(:disabled) { transform: scale(0.96); }
             if (altHistory.length === 0) {
                 lineEl.setAttribute('points', '');
                 areaEl.setAttribute('points', '0,32 160,32');
-                dotEl.setAttribute('opacity', '0');
+                dotEl.style.opacity = '0';
                 maxEl.innerText = 'MAX --';
                 minEl.innerText = 'MIN --';
                 return;
@@ -1165,8 +1165,8 @@ body button:active:not(:disabled) { transform: scale(0.96); }
             minEl.innerText = `MIN ${Math.round(Math.min(...altHistory))}m`;
 
             const w = 160;
-            const topY = 4;
-            const bottomY = 31;
+            const topY = 6;
+            const bottomY = 28;
             const span = maxV - minV;
 
             const coords = altHistory.map((val, idx) => {
