@@ -1269,22 +1269,29 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
 
         function recordAltitudePoint(altMeters) {
             const rounded = Math.round(altMeters);
+            recordedAltMax = recordedAltMax === null ? rounded : Math.max(recordedAltMax, rounded);
+            recordedAltMin = recordedAltMin === null ? rounded : Math.min(recordedAltMin, rounded);
+            try {
+                localStorage.setItem(ALT_MAX_KEY, String(recordedAltMax));
+                localStorage.setItem(ALT_MIN_KEY, String(recordedAltMin));
+            } catch {}
             const lastVal = altHistory.length > 0 ? altHistory[altHistory.length - 1] : null;
             if (lastVal === null || Math.abs(rounded - lastVal) >= 1 || altHistory.length < 2) {
                 altHistory.push(rounded);
                 if (altHistory.length > ALT_MAX_POINTS) {
                     altHistory = altHistory.slice(-ALT_MAX_POINTS);
                 }
-                localStorage.setItem(ALT_HISTORY_KEY, JSON.stringify(altHistory));
+                try { localStorage.setItem(ALT_HISTORY_KEY, JSON.stringify(altHistory)); } catch {}
             }
             renderElevationProfile();
+        }
+
         try {
             const cachedCoords = localStorage.getItem('xpeng_last_coords');
             if (cachedCoords) {
                 document.querySelectorAll('#coords').forEach((el) => { el.innerText = cachedCoords; });
             }
         } catch {}
-        }
 
         renderElevationProfile();
 
