@@ -1836,7 +1836,7 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
         function unlockAutoFullScreen() {
             enterFullScreen();
             if (document.fullscreenElement) {
-                ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+                ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evt) => {
                     window.removeEventListener(evt, unlockAutoFullScreen);
                 });
             }
@@ -1844,10 +1844,22 @@ body.stealth-mode header.dashboard-panel::after { animation: none !important; }
 
         function exitFullScreen() {
             autoFullScreenDisabled = true;
-            ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+            ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evt) => {
                 window.removeEventListener(evt, unlockAutoFullScreen);
             });
             if (document.fullscreenElement) document.exitFullscreen?.();
+            const reducedAt = Date.now();
+            const reenter = () => {
+                if (Date.now() - reducedAt < 350) return;
+                autoFullScreenDisabled = false;
+                ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evt) => {
+                    window.removeEventListener(evt, reenter);
+                });
+                enterFullScreen();
+            };
+            ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evt) => {
+                window.addEventListener(evt, reenter, { passive: true });
+            });
         }
 
         (function armAutoFullScreen() {
